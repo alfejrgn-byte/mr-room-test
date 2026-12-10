@@ -1,0 +1,11 @@
+{
+  "name": "MR 사전 시험(B0)",
+  "short_name": "MR 시험",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#111318",
+  "theme_color": "#111318",
+  "lang": "ko"
+}
