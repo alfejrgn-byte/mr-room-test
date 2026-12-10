@@ -1,0 +1,31 @@
+import{a as e,c as t,o as n,r,s as i,t as a}from"./boot-C_1z1bYn.js";import{c as o,d as s,f as c,h as l,m as u,p as d,r as f,s as p,t as m}from"./metrics-YS1cNrfC.js";import{a as h,n as g,o as _,r as v,t as y}from"./store-CWirlUkc.js";async function b(){await r();let b=document.getElementById(`app`),x=new m(`data`),{layout:S,errors:C}=c(),w=C?`<div class="card bad">저장된 배치를 읽지 못해 기본 배치를 보여 줍니다: ${C.join(` / `)}</div>`:``,T=function(){let e=f(),r=v();b.innerHTML=`<div class="screen">
+      <h1>자료 관리</h1>
+      ${w}
+      <h2>방과 기준점</h2>
+      ${S.rooms.map(e=>`<div class="card" data-room="${e.id}">
+        <b>${n(e.name)}</b> <span class="note">(${n(e.id)})</span><br>
+        <span class="note">물체 ${e.contents.length}개 · 구역 ${e.zones.length}개 · 확인 지점 ${e.checkpoints.length}개 · 거치대 기록(기기별) ${n(e.alignment.stands.map(e=>e.deviceName).join(`, `))||`없음`} · 표식 기록 ${e.alignment.markers.map(e=>e.markerId).join(`, `)||`없음`}${r[e.id]?` · 이 기기 Quest 앵커 있음`:``}</span>
+        <div class="note" style="margin-top:8px">바닥 A·B 사이 줄자 거리(정렬 확인용)</div>
+        <div class="stepper"><button class="btn" data-tape="-1">−1m</button><button class="btn" data-tape="-0.1">−10cm</button><button class="btn" data-tape="-0.01">−1cm</button></div>
+        <div class="stepper"><span class="val">${e.tapeDistanceM?e.tapeDistanceM.toFixed(2)+` m`:`<span class="warn">미입력</span>`}</span></div>
+        <div class="stepper"><button class="btn" data-tape="0.01">+1cm</button><button class="btn" data-tape="0.1">+10cm</button><button class="btn" data-tape="1">+1m</button></div>
+        <div class="row"><button class="btn" data-clear-cp ${e.checkpoints.length?``:`disabled`}>확인 지점 지우기</button><button class="btn" data-clear-align ${e.alignment.stands.length||e.alignment.markers.length?``:`disabled`}>거치대·표식 기록 지우기</button></div>
+      </div>`).join(``)}
+      <button class="btn" data-add-room>방 추가</button>
+      <h2>배치 파일</h2>
+      <p class="note">배치 데이터 한 벌(방·물체·기준점 기록)을 파일로 저장해 다른 기기에서 불러옵니다. 주소(접속 경로)가 바뀌면 저장 공간도 따로라서 파일로 옮겨야 합니다.</p>
+      <button class="btn primary" data-export>배치 파일 내보내기</button>
+      <label class="btn" for="imp">배치 파일 불러오기</label><input id="imp" type="file" accept=".json,application/json" hidden>
+      <div data-k="published"></div>
+      <button class="btn danger" data-reset>기본 배치로 되돌리기</button>
+      <h2>측정 기록</h2>
+      <p class="note">이 기기에 쌓인 기록 ${e.length}건(측정 ${e.filter(e=>e.type===`measure`).length} · 정렬 ${e.filter(e=>e.type===`align`).length} · 1분 요약 ${e.filter(e=>e.type===`minute`).length}). 카메라 영상은 들어 있지 않습니다.</p>
+      <button class="btn primary" data-log>기록 파일 저장</button>
+      <button class="btn danger" data-clear-log>기록 지우기</button>
+      <h2>이 기기</h2>
+      <p class="note">기록 이름: <b>${n(g()||`없음`)}</b> · 오프라인 저장: ${t.status} · 판 ${n(a)}</p>
+      <div class="row">${y.slice(0,4).map(e=>`<button class="btn" data-dev="${e}">${e}</button>`).join(``)}</div>
+      <div class="row">${y.slice(4).map(e=>`<button class="btn" data-dev="${e}">${e}</button>`).join(``)}</div>
+      ${Object.keys(r).length?`<button class="btn" data-clear-qa>이 기기의 Quest 앵커 번호 기록 지우기(앵커 자체는 Quest에 남음)</button>`:``}
+      <a class="btn" href="${i(`index.html`)}">처음 화면으로</a>
+    </div>`,D()};function E(e){S=u(S),w=e?`<div class="card good">${e}</div>`:``,T()}function D(){b.querySelectorAll(`[data-room]`).forEach(e=>{let t=S.rooms.find(t=>t.id===e.dataset.room);e.querySelectorAll(`[data-tape]`).forEach(e=>e.addEventListener(`click`,()=>{let n=(t.tapeDistanceM||2)+Number(e.dataset.tape);t.tapeDistanceM=Math.max(.3,+n.toFixed(2)),E(`${t.name} 줄자 거리 ${t.tapeDistanceM.toFixed(2)}m 저장`)})),e.querySelector(`[data-clear-cp]`).addEventListener(`click`,()=>{confirm(`${t.name}의 확인 지점 ${t.checkpoints.length}개를 지울까요?`)&&(t.checkpoints=[],E(`확인 지점을 지웠습니다.`))}),e.querySelector(`[data-clear-align]`).addEventListener(`click`,()=>{confirm(`${t.name}의 거치대·표식 기록을 지울까요?`)&&(t.alignment={stands:[],markers:[]},E(`거치대·표식 기록을 지웠습니다.`))})}),b.querySelector(`[data-add-room]`).addEventListener(`click`,()=>{E(`${p(S).name}을 추가했습니다. 물체 1개가 들어 있습니다(배치 바꾸기로 옮기세요).`)}),b.querySelector(`[data-export]`).addEventListener(`click`,()=>{e(s(`배치`),l(S)),x.event(`layout-export`,{rooms:S.rooms.length})}),b.querySelector(`#imp`).addEventListener(`change`,async e=>{let t=e.target.files[0];if(!t)return;let r=d(await t.text());if(!r.ok)return w=`<div class="card bad">불러오지 못했습니다(${n(t.name)}):<br>${r.errors.map(n).join(`<br>`)}</div>`,x.event(`layout-import-failed`,{file:t.name,errors:r.errors.slice(0,5)}),T();S=r.layout,x.event(`layout-import`,{file:t.name,rooms:S.rooms.length,migratedFrom:r.migratedFrom}),E(`불러왔습니다: ${n(t.name)} (방 ${S.rooms.length}개)${r.migratedFrom?` · ${r.migratedFrom}판 파일을 지금 판(2)으로 옮김`:``}`)}),b.querySelector(`[data-reset]`).addEventListener(`click`,()=>{confirm(`지금 배치를 지우고 기본 배치로 되돌릴까요? 먼저 내보내기를 권합니다.`)&&(S=o(),E(`기본 배치로 되돌렸습니다.`))}),b.querySelector(`[data-log]`).addEventListener(`click`,()=>e(`기록_${g()||`기기`}_${Date.now()}.json`,x.exportJson())),b.querySelector(`[data-clear-log]`).addEventListener(`click`,()=>{confirm(`이 기기의 측정 기록을 모두 지울까요? 먼저 저장을 권합니다.`)&&(x.clear(),w=`<div class="card good">기록을 지웠습니다.</div>`,T())}),b.querySelectorAll(`[data-dev]`).forEach(e=>e.addEventListener(`click`,()=>{h(e.dataset.dev),w=`<div class="card good">기록 이름을 "${e.dataset.dev}"로 바꿨습니다.</div>`,T()}));let t=b.querySelector(`[data-clear-qa]`);t&&t.addEventListener(`click`,()=>{for(let e of Object.keys(v()))_(e,null);w=`<div class="card good">Quest 앵커 번호 기록을 지웠습니다.</div>`,T()})}let O=null;async function k(){try{let e=await fetch(`./layout.json`,{cache:`no-store`});if(!e.ok)return;let t=d(await e.text());O=t.ok?{layout:t.layout}:{errors:t.errors}}catch{O=null}A()}function A(){let e=b.querySelector(`[data-k="published"]`);e&&O&&(O.errors?e.innerHTML=`<div class="card bad">게시된 배치 파일(layout.json)이 형식에 맞지 않습니다: ${O.errors.slice(0,3).join(` / `)}</div>`:(e.innerHTML=`<button class="btn" data-pub>게시된 배치 불러오기(이 주소의 layout.json, 방 ${O.layout.rooms.length}개)</button>`,e.querySelector(`[data-pub]`).addEventListener(`click`,()=>{confirm(`이 기기의 배치를 게시된 배치로 바꿀까요? 먼저 내보내기를 권합니다.`)&&(S=O.layout,x.event(`layout-import`,{file:`layout.json(게시)`,rooms:S.rooms.length}),E(`게시된 배치를 불러왔습니다(방 ${S.rooms.length}개).`))})))}let j=T;T=()=>{j(),A()},T(),k(),window.__b0={page:`data`,layout:()=>S}}b();

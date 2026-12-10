@@ -1,4 +1,4 @@
-import{i as e,n as t}from"./boot-3qzzOqJc.js";import{r as n}from"./marker-pose-RK3uLd4t.js";async function r(){await t();let r=document.getElementById(`app`);r.innerHTML=`<div class="screen no-print">
+import{r as e,s as t}from"./boot-C_1z1bYn.js";import{r as n}from"./marker-pose-RK3uLd4t.js";async function r(){await e();let r=document.getElementById(`app`);r.innerHTML=`<div class="screen no-print">
       <h1>표식 인쇄</h1>
       <p class="lead">"표식 2장" 정렬용입니다. 콘텐츠를 띄우는 종이가 아니라, 방 좌표를 맞추는 기준입니다(콘텐츠는 표식과 무관하게 제자리에 있음).</p>
       <div class="card">
@@ -8,7 +8,7 @@ import{i as e,n as t}from"./boot-3qzzOqJc.js";import{r as n}from"./marker-pose-R
         - 붙인 뒤에는 옮기지 않습니다. 옮기면 "정렬 기록"에서 다시 기록합니다.
       </div>
       <button class="btn primary" onclick="window.print()">인쇄</button>
-      <a class="btn" href="${e(`index.html`)}">처음 화면으로</a>
+      <a class="btn" href="${t(`index.html`)}">처음 화면으로</a>
     </div>
     ${[0,1,2,3].map(e=>`<section class="marker-page" data-id="${e}">
       <div class="marker-svg">${n(e)}</div>
