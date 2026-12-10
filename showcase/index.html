@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  우주 시연 — 주소 인자
+  p=0~1 단계 값(예: p=0.42) · auto=0 자동 재생 끔 · scale=table|room 규모 · tier=high|mid|low 성능 단계 고정
+  mode=preview AR 기기에서도 미리보기로 열기 · snd=0 소리 끔으로 시작 · cam=free 자동 시점 끔 · ui=0 화면 단추 숨김
+  emu=phone 에뮬레이터(검사 전용)
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="data:,">
+<title>우주 시연</title>
+  <script type="module" crossorigin src="./assets/index-BeP8FUXT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BeMFdNLu.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vignette"></div>
+
+<!-- 시작 화면(AR 되는 기기) -->
+<section id="start" hidden>
+  <div class="start-card">
+    <div class="start-mark"><span></span></div>
+    <h1>우주 시연</h1>
+    <p class="lead">실제 공간 위에 태양계가 생겨납니다.<br>걸어 다니며 행성 가까이 다가가 보세요.</p>
+    <button class="btn primary big" data-act="ar-start">AR로 시작</button>
+    <button class="btn ghost" data-act="preview">미리보기</button>
+    <ul class="start-notes">
+      <li>바닥이 보이는 곳에서 시작 · 소리 있음</li>
+      <li>시작 뒤 바닥을 비추고 화면을 한 번 누르면 놓임</li>
+    </ul>
+    <p class="err" data-k="start-err"></p>
+    <p class="build" data-k="build"></p>
+  </div>
+</section>
+
+<!-- 미리보기 화면 단추 -->
+<div id="ui" hidden>
+  <header class="top">
+    <div class="title"><b>우주 시연</b><span>태양계가 생겨나는 장면 · 약 90초 · 되풀이</span></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="규모">
+        <button data-act="scale-table" class="on">탁자 규모</button>
+        <button data-act="scale-room">방 규모</button>
+      </div>
+      <button class="tool" data-act="sound"><i class="ic ic-sound"></i><span>소리</span></button>
+      <button class="tool on" data-act="autocam"><i class="ic ic-cam"></i><span>자동 시점</span></button>
+      <button class="tool accent" data-act="ar-start" hidden><i class="ic ic-ar"></i><span>AR로 보기</span></button>
+    </div>
+  </header>
+  <div class="hint" data-k="hint">화면을 누르면 소리가 납니다 · 끌어서 둘러보기 · 휠로 가까이</div>
+  <footer class="bottom">
+    <div class="row">
+      <button class="play" data-act="play" aria-label="재생·멈춤"><i class="ic ic-pause"></i></button>
+      <div class="timeline" data-k="timeline">
+        <div class="segs" data-k="segs"></div>
+        <div class="head" data-k="head"></div>
+      </div>
+      <div class="pval" data-k="pval">단계 0.00</div>
+    </div>
+    <div class="row sub">
+      <div class="abc" data-k="abc">
+        <span class="pill" data-k="A"><b>A</b>빛·입자</span>
+        <span class="arrow">→</span>
+        <span class="pill" data-k="B"><b>B</b>실물 재현</span>
+        <span class="arrow">→</span>
+        <span class="pill" data-k="C"><b>C</b>모형·도해</span>
+      </div>
+      <div class="cap" data-k="cap"></div>
+      <div class="note" data-k="note"></div>
+    </div>
+  </footer>
+</div>
+
+<!-- AR 화면 위 단추(DOM 겹침 화면 뿌리) -->
+<div id="hud" hidden>
+  <div class="hud-top">
+    <b>우주 시연</b>
+    <div class="chips" data-k="chips"></div>
+  </div>
+  <div class="guide" data-k="guide">
+    <p>바닥을 비추고<br><b>화면을 한 번 누르세요</b></p>
+    <button class="btn primary" data-act="place" disabled>여기에 놓기</button>
+    <small data-k="guide-sub">바닥을 찾는 중…</small>
+  </div>
+  <div class="hud-note" data-k="hud-note"></div>
+  <div class="hud-bar">
+    <button data-act="scale"><i class="ic ic-scale"></i><span data-k="scale-l">탁자</span></button>
+    <button data-act="sound"><i class="ic ic-sound"></i><span data-k="sound-l">소리</span></button>
+    <button data-act="play"><i class="ic ic-pause"></i><span data-k="play-l">멈춤</span></button>
+    <button data-act="replace"><i class="ic ic-place"></i><span>다시 놓기</span></button>
+    <button data-act="end" class="end"><i class="ic ic-close"></i><span>끝내기</span></button>
+  </div>
+</div>
+
+<div id="toast" data-k="toast"></div>
+</body>
+</html>
