@@ -1,4 +1,4 @@
-import{r as e,s as t}from"./boot-C_1z1bYn.js";import{r as n}from"./marker-pose-RK3uLd4t.js";async function r(){await e();let r=document.getElementById(`app`);r.innerHTML=`<div class="screen no-print">
+import{r as e,s as t}from"./boot-4rnuNqNV.js";import{r as n}from"./marker-pose-BbsilMFN.js";async function r(){await e();let r=document.getElementById(`app`);r.innerHTML=`<div class="screen no-print">
       <h1>표식 인쇄</h1>
       <p class="lead">"표식 2장" 정렬용입니다. 콘텐츠를 띄우는 종이가 아니라, 방 좌표를 맞추는 기준입니다(콘텐츠는 표식과 무관하게 제자리에 있음).</p>
       <div class="card">
