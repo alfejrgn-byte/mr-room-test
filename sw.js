@@ -1,24 +1,22 @@
-// 자동 생성(scripts/gen-sw.mjs). 판 261210-1749, 내용 지문 f88edfa86f8f
+// 자동 생성(scripts/gen-sw.mjs). 판 261210-1830, 내용 지문 f74b35c4d141
 // 같은 출처에 이 앱이 여러 하위 경로로 올라가도 서로의 저장본을 지우지 않게 범위를 이름에 넣는다
 const PREFIX = 'bhmr-b0|' + self.registration.scope + '|';
-const CACHE = PREFIX + '261210-1749.f88edfa86f8f';
+const CACHE = PREFIX + '261210-1830.f74b35c4d141';
 const PRECACHE = [
- "./assets/alignment-Bj1iSMhK.js",
- "./assets/boot-4rnuNqNV.js",
- "./assets/boot-CeN810K0.css",
- "./assets/data-CwcsgSWR.js",
- "./assets/handheld-AuiiyQPc.js",
- "./assets/headmount-C6XjfEwz.js",
- "./assets/index-Cy8EFrVR.js",
- "./assets/marker-DCAXRv62.js",
- "./assets/marker-pose-BbsilMFN.js",
- "./assets/metrics-LV6CFy8a.js",
- "./assets/phone-ar-CqzTPQgF.js",
- "./assets/quest-CQBfIm8E.js",
- "./assets/store-CWirlUkc.js",
- "./assets/three.core-DLoFlmu7.js",
- "./assets/three.module-BSTaHhQl.js",
- "./assets/xr-common-CKYXeqft.js",
+ "./assets/alignment-CGKrHzLR.js",
+ "./assets/data-DhQbIACC.js",
+ "./assets/handheld-Cm1TEg8D.js",
+ "./assets/headmount-DprdloWU.js",
+ "./assets/index-BrPt_pRP.js",
+ "./assets/layout-CbstfOkA.js",
+ "./assets/layout-CeN810K0.css",
+ "./assets/marker-XNWX-E-q.js",
+ "./assets/metrics-DhSZ5R-x.js",
+ "./assets/phone-ar-Bovy_MX3.js",
+ "./assets/quest-EJyjBAQb.js",
+ "./assets/store-DelyKJGB.js",
+ "./assets/three.module-CD733Cjx.js",
+ "./assets/xr-common-Opei3fy_.js",
  "./data.html",
  "./favicon.svg",
  "./handheld.html",
