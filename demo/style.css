@@ -74,7 +74,7 @@ aside strong{font-size:18px}
 .poster{display:block;width:100%;border-radius:20px;overflow:hidden}
 .intro{padding-top:24px}
 .intro h3{font-size:clamp(25px,2.4vw,33px);margin:7px 0 13px}
-#start{margin-top:23px}
+[data-runner]{margin-top:23px}
 .chapter ol{align-self:center}
 .chapter li{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:20px 0}
 .chapter li+li{border-top:1px solid #21334b}
@@ -169,3 +169,21 @@ input{min-width:60px;flex:1;accent-color:#ffdfa7}output{font-size:14px;font-vari
 @media(max-width:880px){.tools{gap:3px;font-size:14px;flex-wrap:wrap}.tools button{padding:9px}.tools output{font-size:12px}}
 @media(max-width:690px){.tools input{flex-basis:100%;order:-1}#now{display:none}.tools button{padding:8px 5px}}
 @media(max-height:450px) and (min-width:540px){.tools{flex-wrap:nowrap;padding-block:0}.tools input{order:0;flex-basis:50px}.tools button{padding:7px}}
+.links .soon{align-self:center;padding:.7em .9em;color:#c0cedd;font-size:14px;white-space:nowrap}
+#guide strong{color:#ffdcab}
+footer span a{text-decoration:underline;text-underline-offset:3px}
+#view .scale-select{z-index:6}
+#view .scale-select[hidden]{display:none}
+@media(max-width:600px){#view .scale-select button{font-size:13px;padding:0 8px}.links .soon{font-size:13px;padding:0 .4em}}
+#watch #view .scale-select{top:auto;bottom:max(8px,env(safe-area-inset-bottom));left:10px}
+@media(max-height:540px){#watch #view .scale-select{bottom:2px;left:4px;padding:2px}#watch #view .scale-select button{font-size:12px;min-height:25px;padding:0 7px}}
+
+
+.scale-select{position:absolute;z-index:2;top:max(env(safe-area-inset-top),12px);left:max(env(safe-area-inset-left),12px);display:flex;align-items:center;background:#060e20ce;border:1px solid #accce22e;padding:3px;border-radius:24px;color:#eff8ff;font-weight:700}
+.scale-select button{font:inherit;cursor:pointer;line-height:1;min-height:33px;padding:0 13px;font-size:14px;border:0;margin:0;border-radius:21px;background:none;color:#d5e2ef;text-decoration:none;touch-action:manipulation}
+.scale-select button[aria-pressed=true]{background:#f6d7a6;color:#172136}
+.scale-select [data-front]{color:#b7e5fc}
+.scale-select button:focus-visible{outline:2px solid #fff1c7}
+#look{position:absolute;z-index:2;top:24%;left:50%;transform:translateX(-50%);background:#07162bd9;color:#cfe9f5;font-size:15px;border-radius:25px;padding:8px 16px;pointer-events:none}
+#view canvas{touch-action:none;cursor:grab}
+#view .scale-select{position:fixed}
