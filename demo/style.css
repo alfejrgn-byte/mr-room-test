@@ -74,7 +74,7 @@ aside strong{font-size:18px}
 .poster{display:block;width:100%;border-radius:20px;overflow:hidden}
 .intro{padding-top:24px}
 .intro h3{font-size:clamp(25px,2.4vw,33px);margin:7px 0 13px}
-[data-runner]{margin-top:23px}
+.series{margin-top:23px}
 .chapter ol{align-self:center}
 .chapter li{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:20px 0}
 .chapter li+li{border-top:1px solid #21334b}
