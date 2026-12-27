@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head>
+<html lang="ko"><head><link rel="icon" href="../favicon.svg">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>바로보기</title><style>
@@ -72,7 +72,7 @@ try{
    hint(title,'장면 불러오는 중 · '+Math.round(size/1000000)+' MB')
    $('bar').value=0
    let doc=await unpack(remote,size,true)
-   doc=doc.replace('<head>','<head><meta name="referrer" content="no-referrer">')
+   doc=doc.replace('<head>','<head><link rel="icon" href="../favicon.svg"><meta name="referrer" content="no-referrer">')
      .replace('href="?open='+slot+'-credits"','href="?open='+slot+'-credits#'+token+'"')
    document.open();document.write(doc);document.close()
  }else{
