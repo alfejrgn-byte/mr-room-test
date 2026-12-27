@@ -67,12 +67,30 @@ async function unpack(name,size,show=false,asBytes=false){
  return asBytes?new Uint8Array(await data.arrayBuffer()):data.text()
 }
 try{
- const {menu,scenes,credits}=JSON.parse(await unpack('catalog-f843f68e693979',169604))
+ const {menu,scenes,credits}=JSON.parse(await unpack('catalog-b7dcdaf47b2977',197389))
  if(slot&&Object.hasOwn(scenes,slot)){
-   const {title,remote,size,parts}=scenes[slot]
-   hint(title,'장면 불러오는 중 · '+Math.round(size/1000000)+' MB')
+   const {title,remote,size,parts,patch=[]}=scenes[slot]
+   hint(title,'장면 불러오는 중 · '+Math.round((size+patch.reduce((s,p)=>s+p.size,0))/1000000)+' MB')
    $('bar').value=0
-   let doc=await unpack(remote,size,true)
+   let doc=await unpack(remote,size,patch.length===0)
+   let loaded=size
+   const amount=size+patch.reduce((s,p)=>s+p.size,0)
+   for(let i=0;i<patch.length;i++){
+     const p=patch[i]
+     const asset=await unpack(p.remote,p.size)
+     let data=asset
+     if(p.old){
+       const tag='<script type="application/octet-stream" id="asset'
+       const start=asset.indexOf(tag+'0">')
+       const end=asset.indexOf('<'+'/script>',asset.lastIndexOf(tag))+9
+       if(start<0||end<=start)throw Error('상영 자료를 불러오지 못했습니다.')
+       data=asset.slice(start,end)
+     }
+     doc=doc.replace('<!--restore:'+i+'-->',()=>data)
+     loaded+=p.size
+     $('bar').value=loaded/amount
+     $('message').textContent=loaded===amount?'화면과 소리를 준비하고 있습니다.':'장면 불러오는 중 · '+Math.round(loaded/amount*100)+'%'
+   }
    doc=doc.replace('<head>','<head><link rel="icon" href="../favicon.svg"><meta name="referrer" content="no-referrer">')
      .replace('href="?open='+slot+'-credits"','href="?open='+slot+'-credits#'+token+'"')
    document.open()
