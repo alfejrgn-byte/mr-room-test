@@ -40,7 +40,7 @@ function stop(message){$('bar').hidden=true;hint('바로보기',message)}
 if(!/^[A-Za-z0-9_-]{43}$/.test(token))return stop('전달받은 검토 링크를 끝까지 포함해 열어 주세요.')
 if(!window.isSecureContext||!window.crypto?.subtle||!window.DecompressionStream)return stop('최신 Chrome 또는 Safari에서 HTTPS 주소로 열어 주세요.')
 const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replace(/_/g,'/').replace(/-/g,'+')+'='),v=>v.charCodeAt(0)),{name:'AES-GCM'},false,['decrypt'])
-async function unpack(name,size,show=false){
+async function unpack(name,size,show=false,asBytes=false){
  const chunk=3145728, bytes=new Uint8Array(size), jobs=Math.ceil(size/chunk)
  let next=0,received=0
  const worker=async()=>{
@@ -54,7 +54,7 @@ async function unpack(name,size,show=false){
      const piece=new Uint8Array(await r.arrayBuffer())
      if(piece.length!==Math.min(chunk,size-n*chunk))throw Error('size')
      bytes.set(piece,n*chunk);received+=piece.length
-     $('bar').value=received/size
+     if(show)$('bar').value=received/size
      if(show)$('message').textContent=received===size?'화면과 소리를 준비하고 있습니다.':'장면 불러오는 중 · '+Math.round(received/size*100)+'%'
      break
     }catch(e){if(i===2)throw e;await new Promise(ok=>setTimeout(ok,520*(i+1)))}
@@ -63,18 +63,27 @@ async function unpack(name,size,show=false){
  }
  await Promise.all(Array.from({length:Math.min(jobs,3)},worker))
  const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,bytes.subarray(12))
- return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+ const data=new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip')))
+ return asBytes?new Uint8Array(await data.arrayBuffer()):data.text()
 }
 try{
- const {menu,scenes,credits}=JSON.parse(await unpack('catalog-6562fc2e21dcf5',154319))
+ const {menu,scenes,credits}=JSON.parse(await unpack('catalog-79080b2c663edf',162360))
  if(slot&&Object.hasOwn(scenes,slot)){
-   const {title,remote,size}=scenes[slot]
+   const {title,remote,size,parts}=scenes[slot]
    hint(title,'장면 불러오는 중 · '+Math.round(size/1000000)+' MB')
    $('bar').value=0
    let doc=await unpack(remote,size,true)
    doc=doc.replace('<head>','<head><link rel="icon" href="../favicon.svg"><meta name="referrer" content="no-referrer">')
      .replace('href="?open='+slot+'-credits"','href="?open='+slot+'-credits#'+token+'"')
-   document.open();document.write(doc);document.close()
+   document.open()
+   if(parts&&Object.keys(parts).length){
+      globalThis.openReviewPart=async name=>{
+        if(!Object.hasOwn(parts,name))throw Error('허용되지 않은 장면')
+        const part=parts[name]
+        return unpack(part.remote,part.size,false,true)
+      }
+   }
+   document.write(doc);document.close();doc=null
  }else{
    const sub=slot&&Object.hasOwn(credits,slot)
    $('loading').outerHTML=sub?credits[slot]:menu
