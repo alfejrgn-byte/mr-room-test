@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>바로보기</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0e14;color:#dfe5ee;font:400 16px/1.6 SUIT,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1240px;margin:0 auto;padding:44px 24px 80px}
+h1{font:700 30px/1.3 SUITE,SUIT,"Malgun Gothic",sans-serif;margin:0 0 8px;color:#fff}
+main>p{margin:0;color:#a9b4c4;max-width:760px}
+section{margin-top:44px}
+h2{font:700 21px/1.3 SUITE,SUIT,"Malgun Gothic",sans-serif;margin:0;color:#ffd9a0}
+section>p{margin:4px 0 16px;color:#a9b4c4;font-size:15px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;align-items:start}
+a{display:block;color:inherit;text-decoration:none;background:#141a24;border:1px solid #232c3a;border-radius:10px;overflow:hidden}
+a:hover,a:focus-visible{border-color:#ffd9a0;outline:0}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#05070a}
+.c{display:block;padding:12px 14px 14px}
+.h{display:flex;gap:8px;align-items:center;justify-content:space-between}
+strong{font-size:16px;color:#fff}
+.d{display:block;margin-top:2px;font-size:14px;color:#a9b4c4}
+.t{flex:none;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#223044;color:#bcd0ea}
+.w{background:#43331c;color:#ffd9a0}
+
+body{font-family:system-ui,"Malgun Gothic",sans-serif} h2{margin-bottom:18px}
+a{touch-action:manipulation}p a{background:none;border:0;text-decoration:underline;color:#ffd9a0}
+#bar{width:min(390px,95%);accent-color:#ffd9a0;height:8px;margin-top:20px}
+@media(max-width:560px){main{padding:26px 17px 64px}h1{font-size:23px}section{margin-top:32px}}
+</style></head>
+<body><main id="loading"><h1 id="status">바로보기</h1><p id="message">장면을 준비하고 있습니다.</p><progress id="bar"></progress></main>
+<script>
+(async()=>{
+'use strict'
+const $=id=>document.getElementById(id)
+const slot=new URL(location.href).searchParams.get('open')
+let token=location.hash.slice(1)
+function hint(title,desc){$('status').textContent=title;$('message').textContent=desc}
+function stop(message){$('bar').hidden=true;hint('바로보기',message)}
+
+if(!/^[A-Za-z0-9_-]{43}$/.test(token))return stop('전달받은 검토 링크를 끝까지 포함해 열어 주세요.')
+if(!window.isSecureContext||!window.crypto?.subtle||!window.DecompressionStream)return stop('최신 Chrome 또는 Safari에서 HTTPS 주소로 열어 주세요.')
+const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replace(/_/g,'/').replace(/-/g,'+')+'='),v=>v.charCodeAt(0)),{name:'AES-GCM'},false,['decrypt'])
+async function unpack(name,size,show=false){
+ const chunk=3145728, bytes=new Uint8Array(size), jobs=Math.ceil(size/chunk)
+ let next=0,received=0
+ const worker=async()=>{
+  while(next<jobs){
+   let n=next++
+   const file=name+'.dat.'+n
+   for(let i=0;i<3;i++){
+    try{
+     const r=await fetch(file,{credentials:'omit',cache:i?'reload':'default',referrerPolicy:'no-referrer'})
+     if(!r.ok)throw Error(String(r.status))
+     const piece=new Uint8Array(await r.arrayBuffer())
+     if(piece.length!==Math.min(chunk,size-n*chunk))throw Error('size')
+     bytes.set(piece,n*chunk);received+=piece.length
+     $('bar').value=received/size
+     if(show)$('message').textContent=received===size?'화면과 소리를 준비하고 있습니다.':'장면 불러오는 중 · '+Math.round(received/size*100)+'%'
+     break
+    }catch(e){if(i===2)throw e;await new Promise(ok=>setTimeout(ok,520*(i+1)))}
+   }
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(jobs,3)},worker))
+ const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(name)},key,bytes.subarray(12))
+ return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+}
+try{
+ const {menu,scenes,credits}=JSON.parse(await unpack('catalog-8e9a6a80890362',111662))
+ if(slot&&Object.hasOwn(scenes,slot)){
+   const {title,remote,size}=scenes[slot]
+   hint(title,'장면 불러오는 중 · '+Math.round(size/1000000)+' MB')
+   $('bar').value=0
+   let doc=await unpack(remote,size,true)
+   doc=doc.replace('<head>','<head><meta name="referrer" content="no-referrer">')
+     .replace('href="?open='+slot+'-credits"','href="?open='+slot+'-credits#'+token+'"')
+   document.open();document.write(doc);document.close()
+ }else{
+   const sub=slot&&Object.hasOwn(credits,slot)
+   $('loading').outerHTML=sub?credits[slot]:menu
+   document.querySelectorAll('a[href^="?open="]').forEach(a=>a.hash=token)
+   if(!sub)document.title='빅히스토리 AR 전시관 · 바로보기'
+ }
+}catch(e){console.error(e.name);stop('장면을 열 수 없습니다. 인터넷 연결과 받은 주소를 확인하고 새로고침해 주세요.')}
+})()
+</script>
+</body></html>
