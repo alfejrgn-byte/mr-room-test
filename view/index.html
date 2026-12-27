@@ -66,7 +66,7 @@ async function unpack(name,size,show=false){
  return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
 }
 try{
- const {menu,scenes,credits}=JSON.parse(await unpack('catalog-8e9a6a80890362',111662))
+ const {menu,scenes,credits}=JSON.parse(await unpack('catalog-6562fc2e21dcf5',154319))
  if(slot&&Object.hasOwn(scenes,slot)){
    const {title,remote,size}=scenes[slot]
    hint(title,'장면 불러오는 중 · '+Math.round(size/1000000)+' MB')
