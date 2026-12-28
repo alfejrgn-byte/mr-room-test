@@ -67,7 +67,7 @@ async function unpack(name,size,show=false,asBytes=false){
  return asBytes?new Uint8Array(await data.arrayBuffer()):data.text()
 }
 try{
- const {menu,scenes,credits}=JSON.parse(await unpack('catalog-a1eb5d541cff0c',337183))
+ const {menu,scenes,credits}=JSON.parse(await unpack('catalog-1ad7e7e73aa09f',337851))
  if(slot&&Object.hasOwn(scenes,slot)){
    const {title,remote,size,parts,patch=[]}=scenes[slot]
    hint(title,'장면 불러오는 중 · '+Math.round((size+patch.reduce((s,p)=>s+p.size,0))/1000000)+' MB')
