@@ -41,7 +41,7 @@ if(!/^[A-Za-z0-9_-]{43}$/.test(token))return stop('전달받은 검토 링크를
 if(!window.isSecureContext||!window.crypto?.subtle||!window.DecompressionStream)return stop('최신 Chrome 또는 Safari에서 HTTPS 주소로 열어 주세요.')
 const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replace(/_/g,'/').replace(/-/g,'+')+'='),v=>v.charCodeAt(0)),{name:'AES-GCM'},false,['decrypt'])
 const localFiles=new Set(["p9-sea-ff1302ddc3b2c8","p9-plain-3741854571a5d7","p9-spiral-cef373ec3761a7","p9-5a500a39af636f","p7-d595a6318cb381","1-1-e9c84fa11211e5","1-1-5653a15e0bf823","1-2-c7c7d37b6f604a","1-2-489a426ba488d5","1-3-a35f7f7714e4ee","1-3-5763149b8def77","1-4-85aa5b822aa118","1-4-484a014b18797e","1-5-fb05f1d72e1b87","1-5-e128705077f8c2","1-6-8d9e31ad630b93","1-6-c2de013fafd4df","media-2c45582d6af60e","media-e92a1df386b94a","media-712767368c5c90","media-156e974f0c1e25","media-0c53e0fe634db4","media-285a9b59e24ac6","media-d30c5f06bb3536","media-6f46321cae8918","2-1-ab2025ff0dcaa5","media-93febee3e60e42","2-2-599377ea4d1805","media-ff7ea8168e2d92","2-3-a2d1f3e7a9e10c","media-b2d35fff44520f","2-4-02f484f01f83df","media-52f03607a2aa80","media-84ac79645c25a6","2-5-bfc26f4825516d","media-75b036a9b13bff","3-1-ed3541d36c44b9","media-07660c620f0743","media-d8ea4927cd7ceb","media-f58f81e95ab952","media-6a0990594604fc","media-ca2d7e4ff21bf9","media-2a790c5b2363d0","3-2-c71f8a20333aac","media-714a7cbf33a8c4","media-4571cf6d174451","media-4fe9d6abb9689d","media-c8bd09900ddaa7","3-3-88f1e8fbbb6031","media-05e42723ae46c6","media-caa052006f3dc9","media-8bb689639db94d","media-8a29c3576c4928","media-a9b6bc75b389fa","media-4fb968bbedabf2","3-4-af35c14f35f49d","media-a083e4461edf6b","media-8caafaf4bfc7f7","media-7a31d1bf58dfa6","media-88671056f219d7","media-afbeea51b6c4a4","media-c68fc6282d202a","media-d5aef0eba59459","media-d66ca56ef8aa05","3-5-3902b4e988ac98","media-00d0c25d4e0040","media-3f030a3a91829a","media-88c21a10d29a13","media-238ef0077484e4","media-8e6c3181f1ab82","media-cb1bd78e4bd4e5","4-1-62e2d08af3f125"])
-const assets="https://raw.githubusercontent.com/alfejrgn-byte/mr-room-test/9835b17a55e799a78da0d3a3ce3ffc658739cb59/view/"
+const assets="https://raw.githubusercontent.com/alfejrgn-byte/mr-room-test/32ec6f208d4cbded37676ef543f08c8b85af78ee/view/"
 async function unpack(name,size,show=false,asBytes=false){
  const chunk=3145728, bytes=new Uint8Array(size), jobs=Math.ceil(size/chunk)
  let next=0,received=0
@@ -69,7 +69,7 @@ async function unpack(name,size,show=false,asBytes=false){
  return asBytes?new Uint8Array(await data.arrayBuffer()):data.text()
 }
 try{
- const {menu,scenes,credits}=JSON.parse(await unpack('catalog-a4b7f14440eb92',567507))
+ const {menu,scenes,credits}=JSON.parse(await unpack('catalog-b2b1a92c17ed86',583934))
  if(slot&&Object.hasOwn(scenes,slot)){
    const {title,remote,size,parts,patch=[]}=scenes[slot]
    hint(title,'장면 불러오는 중 · '+Math.round((size+patch.reduce((s,p)=>s+p.size,0))/1000000)+' MB')
